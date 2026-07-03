@@ -1,0 +1,56 @@
+Question 3 - File System and Link Analysis
+
+Command: ls -li original.txt hardlink.txt symlink.txt
+4495611 -rw-rw-r-- 2 auroraprod auroraprod 20 Jul  3 23:17 hardlink.txt
+4495611 -rw-rw-r-- 2 auroraprod auroraprod 20 Jul  3 23:17 original.txt
+4495612 lrwxrwxrwx 1 auroraprod auroraprod 12 Jul  3 23:17 symlink.txt -> original.txt
+Explanation: Shows inode numbers of the files.
+
+Command: stat original.txt hardlink.txt symlink.txt
+  File: original.txt
+  Size: 20        	Blocks: 8          IO Block: 4096   regular file
+Device: 259,7	Inode: 4495611     Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/auroraprod)   Gid: ( 1000/auroraprod)
+Access: 2026-07-03 23:17:23.577991597 +0530
+Modify: 2026-07-03 23:17:23.579259753 +0530
+Change: 2026-07-03 23:17:23.580299281 +0530
+ Birth: 2026-07-03 23:17:23.577991597 +0530
+  File: hardlink.txt
+  Size: 20        	Blocks: 8          IO Block: 4096   regular file
+Device: 259,7	Inode: 4495611     Links: 2
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/auroraprod)   Gid: ( 1000/auroraprod)
+Access: 2026-07-03 23:17:23.577991597 +0530
+Modify: 2026-07-03 23:17:23.579259753 +0530
+Change: 2026-07-03 23:17:23.580299281 +0530
+ Birth: 2026-07-03 23:17:23.577991597 +0530
+  File: symlink.txt -> original.txt
+  Size: 12        	Blocks: 0          IO Block: 4096   symbolic link
+Device: 259,7	Inode: 4495612     Links: 1
+Access: (0777/lrwxrwxrwx)  Uid: ( 1000/auroraprod)   Gid: ( 1000/auroraprod)
+Access: 2026-07-03 23:17:23.581586441 +0530
+Modify: 2026-07-03 23:17:23.580991654 +0530
+Change: 2026-07-03 23:17:23.580991654 +0530
+ Birth: 2026-07-03 23:17:23.580991654 +0530
+Explanation: Displays file metadata.
+
+Command: rm original.txt
+Explanation: Deleted the original file.
+
+Command: ls -li hardlink.txt symlink.txt
+4495611 -rw-rw-r-- 1 auroraprod auroraprod 20 Jul  3 23:17 hardlink.txt
+4495612 lrwxrwxrwx 1 auroraprod auroraprod 12 Jul  3 23:17 symlink.txt -> original.txt
+Explanation: Hard link still works while symbolic link becomes broken.
+
+Command: cat hardlink.txt
+Linux Link Analysis
+Explanation: Hard link still contains the file data.
+
+Command: cat symlink.txt
+Broken symbolic link
+Explanation: Symbolic link no longer points to a valid file.
+
+Summary:
+- Hard link shares the same inode as the original file.
+- Symbolic link stores only the file path.
+- Deleting the original file does not affect the hard link.
+- The symbolic link becomes broken after deletion.

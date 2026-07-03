@@ -1,0 +1,114 @@
+Question 5 - Storage Health Assessment and Documentation
+
+Command: lsblk
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0     4K  1 loop /snap/bare/5
+loop1         7:1    0  73.9M  1 loop /snap/core22/2139
+loop2         7:2    0    74M  1 loop /snap/core22/2163
+loop3         7:3    0 248.8M  1 loop /snap/firefox/7024
+loop4         7:4    0 250.4M  1 loop /snap/firefox/7477
+loop5         7:5    0  11.1M  1 loop /snap/firmware-updater/167
+loop6         7:6    0  18.5M  1 loop /snap/firmware-updater/210
+loop7         7:7    0   516M  1 loop /snap/gnome-42-2204/202
+loop8         7:8    0 516.2M  1 loop /snap/gnome-42-2204/226
+loop9         7:9    0  91.7M  1 loop /snap/gtk-common-themes/1535
+loop10        7:10   0 506.5M  1 loop /snap/netbeans/138
+loop11        7:11   0 511.4M  1 loop /snap/netbeans/145
+loop12        7:12   0  10.8M  1 loop /snap/snap-store/1270
+loop13        7:13   0  17.5M  1 loop /snap/snap-store/1300
+loop14        7:14   0  50.8M  1 loop /snap/snapd/25202
+loop15        7:15   0  50.9M  1 loop /snap/snapd/25577
+loop16        7:16   0   568K  1 loop /snap/snapd-desktop-integration/253
+loop17        7:17   0   210M  1 loop /snap/thunderbird/769
+loop18        7:18   0   576K  1 loop /snap/snapd-desktop-integration/315
+loop19        7:19   0 226.4M  1 loop /snap/thunderbird/919
+nvme0n1     259:0    0 953.9G  0 disk 
+├─nvme0n1p1 259:1    0   260M  0 part /boot/efi
+├─nvme0n1p2 259:2    0    16M  0 part 
+├─nvme0n1p3 259:3    0 451.6G  0 part 
+├─nvme0n1p4 259:4    0  81.2G  0 part 
+├─nvme0n1p5 259:5    0   250G  0 part 
+├─nvme0n1p6 259:6    0     2G  0 part 
+└─nvme0n1p7 259:7    0 168.8G  0 part /
+Explanation: Shows the available storage devices.
+
+Command: df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           2.3G  2.4M  2.3G   1% /run
+/dev/nvme0n1p7  166G   39G  118G  25% /
+tmpfs            12G   85M   12G   1% /dev/shm
+tmpfs           5.0M   16K  5.0M   1% /run/lock
+efivarfs        148K   74K   70K  52% /sys/firmware/efi/efivars
+/dev/nvme0n1p1  256M   74M  183M  29% /boot/efi
+tmpfs           2.3G  128K  2.3G   1% /run/user/1000
+Explanation: Displays disk usage.
+
+Command: df -i
+Filesystem       Inodes  IUsed    IFree IUse% Mounted on
+tmpfs           2983847   1641  2982206    1% /run
+/dev/nvme0n1p7 11067392 471414 10595978    5% /
+tmpfs           2983847    282  2983565    1% /dev/shm
+tmpfs           2983847      6  2983841    1% /run/lock
+efivarfs              0      0        0     - /sys/firmware/efi/efivars
+/dev/nvme0n1p1        0      0        0     - /boot/efi
+tmpfs            596769    174   596595    1% /run/user/1000
+Explanation: Shows inode usage.
+
+Command: mount
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+udev on /dev type devtmpfs (rw,nosuid,relatime,size=11895060k,nr_inodes=2973765,mode=755,inode64)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,noexec,relatime,size=2387080k,mode=755,inode64)
+/dev/nvme0n1p7 on / type ext4 (rw,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,inode64)
+tmpfs on /run/lock type tmpfs (rw,nosuid,nodev,noexec,relatime,size=5120k,inode64)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+pstore on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+efivarfs on /sys/firmware/efi/efivars type efivarfs (rw,nosuid,nodev,noexec,relatime)
+bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
+systemd-1 on /proc/sys/fs/binfmt_misc type autofs (rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=16698)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+/var/lib/snapd/snaps/bare_5.snap on /snap/bare/5 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/core22_2139.snap on /snap/core22/2139 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firefox_7024.snap on /snap/firefox/7024 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/core22_2163.snap on /snap/core22/2163 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firefox_7477.snap on /snap/firefox/7477 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firmware-updater_167.snap on /snap/firmware-updater/167 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firmware-updater_210.snap on /snap/firmware-updater/210 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/gnome-42-2204_202.snap on /snap/gnome-42-2204/202 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/gnome-42-2204_226.snap on /snap/gnome-42-2204/226 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/gtk-common-themes_1535.snap on /snap/gtk-common-themes/1535 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/netbeans_138.snap on /snap/netbeans/138 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/netbeans_145.snap on /snap/netbeans/145 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snap-store_1270.snap on /snap/snap-store/1270 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snap-store_1300.snap on /snap/snap-store/1300 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snapd_25202.snap on /snap/snapd/25202 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snapd_25577.snap on /snap/snapd/25577 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snapd-desktop-integration_253.snap on /snap/snapd-desktop-integration/253 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/thunderbird_769.snap on /snap/thunderbird/769 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/snapd-desktop-integration_315.snap on /snap/snapd-desktop-integration/315 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/thunderbird_919.snap on /snap/thunderbird/919 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/dev/nvme0n1p1 on /boot/efi type vfat (rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro)
+binfmt_misc on /proc/sys/fs/binfmt_misc type binfmt_misc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /run/snapd/ns type tmpfs (rw,nosuid,nodev,noexec,relatime,size=2387080k,mode=755,inode64)
+nsfs on /run/snapd/ns/snapd-desktop-integration.mnt type nsfs (rw)
+tmpfs on /run/user/1000 type tmpfs (rw,nosuid,nodev,relatime,size=2387076k,nr_inodes=596769,mode=700,uid=1000,gid=1000,inode64)
+portal on /run/user/1000/doc type fuse.portal (rw,nosuid,nodev,relatime,user_id=1000,group_id=1000)
+gvfsd-fuse on /run/user/1000/gvfs type fuse.gvfsd-fuse (rw,nosuid,nodev,relatime,user_id=1000,group_id=1000)
+Explanation: Lists the mounted file systems.
+
+Storage Observations:
+- Storage usage is within normal limits.
+- Mounted file systems are working properly.
+- Inode usage is low.
+- No storage issues were observed.
+
+Recommendation:
+Regularly remove unused files and monitor disk usage.

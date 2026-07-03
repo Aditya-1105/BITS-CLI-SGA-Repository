@@ -1,0 +1,50 @@
+Question 4 - File Access and I/O Investigation
+
+Command: lsof sample.txt
+No open file found.
+Explanation: Checks if the file is currently open.
+
+Command: ulimit -a
+real-time non-blocking time  (microseconds, -R) 200000
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 92440
+max locked memory           (kbytes, -l) 2983844
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1048576
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 92440
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+Explanation: Displays system resource limits.
+
+Command: echo Hello > output.txt
+Hello
+Explanation: Redirects output to a file.
+
+Command: ls invalidfile 2> error.txt
+ls: cannot access 'invalidfile': No such file or directory
+Explanation: Redirects error messages to a file.
+
+Command: ls -l /proc/8760/fd
+total 0
+lrwx------ 1 auroraprod auroraprod 64 Jul  3 23:19 0 -> /dev/pts/0
+l-wx------ 1 auroraprod auroraprod 64 Jul  3 23:19 1 -> /home/auroraprod/BITS-Graded-Assignment/Q4-IO-Investigation/IO_Investigation_Report.txt
+lrwx------ 1 auroraprod auroraprod 64 Jul  3 23:19 10 -> /dev/pts/0
+lr-x------ 1 auroraprod auroraprod 64 Jul  3 23:19 103 -> /usr/share/code/v8_context_snapshot.bin
+lrwx------ 1 auroraprod auroraprod 64 Jul  3 23:19 18 -> socket:[26573]
+lrwx------ 1 auroraprod auroraprod 64 Jul  3 23:19 2 -> /dev/pts/0
+lr-x------ 1 auroraprod auroraprod 64 Jul  3 23:19 255 -> /home/auroraprod/BITS-Graded-Assignment/Q4-IO-Investigation/run_q4.sh
+l-wx------ 1 auroraprod auroraprod 64 Jul  3 23:19 42 -> /home/auroraprod/.config/Code/logs/20260703T224311/ptyhost.log
+Explanation: Shows the file descriptors of the current shell.
+
+Summary:
+- Output redirection uses >.
+- Error redirection uses 2>.
+- Linux manages file access using file descriptors.

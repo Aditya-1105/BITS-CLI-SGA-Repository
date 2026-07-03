@@ -1,0 +1,42 @@
+Question 1 - Linux Environment Verification
+
+Command: whoami
+auroraprod
+Observation: Shows my username.
+
+Command: id
+uid=1000(auroraprod) gid=1000(auroraprod) groups=1000(auroraprod),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin)
+Observation: Displays my user ID and groups.
+
+Command: groups
+auroraprod adm cdrom sudo dip plugdev users lpadmin
+Observation: Lists the groups I belong to.
+
+Command: echo $SHELL
+/bin/bash
+Observation: Shows the shell I am using.
+
+Command: pwd
+/home/auroraprod/BITS-Graded-Assignment/Q1-Environment-Verification
+Observation: Displays the current working directory.
+
+Command: ls -la
+total 20
+drwxrwxr-x 3 auroraprod auroraprod 4096 Jul  3 22:56 .
+drwxrwxr-x 7 auroraprod auroraprod 4096 Jul  3 22:45 ..
+-rw-rw-r-- 1 auroraprod auroraprod  635 Jul  3 23:01 Environment_Report.txt
+-rwxrwxr-x 1 auroraprod auroraprod  811 Jul  3 22:59 run_q1.sh
+drwxrwxr-x 2 auroraprod auroraprod 4096 Jul  3 22:45 screenshots
+Observation: Lists files and folders in this directory.
+
+Command: ping -c 4 google.com
+PING google.com (2404:6800:4000:1015::71) 56 data bytes
+64 bytes from cn-in-f113.1e100.net (2404:6800:4000:1015::71): icmp_seq=1 ttl=116 time=5.88 ms
+64 bytes from cn-in-f113.1e100.net (2404:6800:4000:1015::71): icmp_seq=2 ttl=116 time=38.7 ms
+64 bytes from cn-in-f113.1e100.net (2404:6800:4000:1015::71): icmp_seq=3 ttl=116 time=62.9 ms
+64 bytes from cn-in-f113.1e100.net (2404:6800:4000:1015::71): icmp_seq=4 ttl=116 time=84.2 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 5.875/47.900/84.150/29.103 ms
+Observation: Confirms internet connectivity.
